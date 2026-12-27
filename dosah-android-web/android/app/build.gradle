@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'cz.dosah.vysilacka'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cz.dosah.vysilacka'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // webová aplikace se přibalí přímo ze složky web/
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+}
