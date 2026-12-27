@@ -16,8 +16,8 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - run: gradle -p android assembleDebug
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk dosah.apk
+      - run: gradle -p dosah-android-web/android assembleDebug
+      - run: cp dosah-android-web/android/app/build/outputs/apk/debug/app-debug.apk dosah.apk
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: dosah.apk }
   web:
@@ -29,8 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: apk, path: web }
+        with: { name: apk, path: dosah-android-web/web }
       - uses: actions/upload-pages-artifact@v3
-        with: { path: web }
+        with: { path: dosah-android-web/web }
       - uses: actions/deploy-pages@v4
         id: deploy
